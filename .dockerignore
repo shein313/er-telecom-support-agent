@@ -1,0 +1,50 @@
+# Секреты и локальное окружение: не должны попадать в Docker image.
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# Локальные базы данных и сгенерированные индексы.
+# data/knowledge_base.json и data/test_dataset.json остаются в образе.
+data/*.db
+data/*.db-*
+data/*.sqlite3
+data/*.npz
+*.db
+*.db-*
+*.sqlite3
+*.npz
+
+# Логи и временные файлы.
+*.log
+*.pid
+
+# Git, IDE и ОС.
+.git/
+.gitignore
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Локальные отладочные скрипты и probe-страницы.
+_audit_probe*.py
+_openrouter_live_check.py
+_pipeline_sanity.py
+_dialogue_probe.py
+_ui_api_probe.py
+widget/_probe*.html
+
+# Исследовательские материалы: не входят в app-only образ.
+architectures/
+results/
+README_research.md
+UPDATE_V*.md
+evaluation/runner.py
+evaluation/plot_results.py
+LICENSE

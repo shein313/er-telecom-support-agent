@@ -1,0 +1,30 @@
+services:
+  support-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Pull from your shell/.env. Never commit a real key.
+      # .env не копируется в образ, поэтому ключ передаётся только через
+      # окружение контейнера.
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-openrouter/free}
+      OPENROUTER_TIMEOUT: ${OPENROUTER_TIMEOUT:-35}
+      OPENROUTER_MAX_RETRIES: ${OPENROUTER_MAX_RETRIES:-1}
+      MAX_LLM_CALLS_PER_TURN: ${MAX_LLM_CALLS_PER_TURN:-3}
+      SUPPORT_WEBHOOK_URL: ${SUPPORT_WEBHOOK_URL:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+    volumes:
+      # Persist the SQLite database and the built KB index across restarts.
+      - agent_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  agent_data:
